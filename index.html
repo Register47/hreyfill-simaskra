@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Símaskrá</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1a5fb4">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Símaskrá">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<style>
+
+  :root{
+    --navy: #14213d;
+    --blue: #1a5fb4;
+    --blue-pale: #e8f1fb;
+    --yellow: #f5c518;
+    --yellow-ink: #1a1a1a;
+    --border: #dde4ee;
+    --ink: #1c2536;
+    --ink-dim: #6b7688;
+    --bg: #f4f6fa;
+    --white: #ffffff;
+    --sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --mono: 'Courier New', ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    min-height:100vh;
+  }
+  .topbar{
+    background:var(--yellow);
+    height:6px;
+    width:100%;
+  }
+  .wrap{
+    max-width:960px;
+    margin:0 auto;
+    padding:24px 20px 60px;
+  }
+  header{
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:18px 22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:16px;
+    flex-wrap:wrap;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .brand-bar{
+    width:6px;
+    height:34px;
+    border-radius:3px;
+    background:linear-gradient(180deg, var(--blue), var(--yellow));
+  }
+  .logo-img{
+    height:40px;
+    width:auto;
+    display:block;
+  }
+  .brand h1{
+    margin:0;
+    font-size:1.6rem;
+    font-weight:800;
+    color:var(--navy);
+  }
+  .version-badge{
+    background:var(--blue-pale);
+    color:var(--blue);
+    font-size:0.78rem;
+    font-weight:600;
+    padding:4px 12px;
+    border-radius:14px;
+    white-space:nowrap;
+  }
+  .header-right{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .count-badge{
+    background:var(--yellow);
+    border:2px solid var(--navy);
+    border-radius:8px;
+    padding:6px 16px;
+    text-align:center;
+    line-height:1.15;
+  }
+  .count-badge .num{
+    font-size:1.3rem;
+    font-weight:800;
+    color:var(--yellow-ink);
+    display:block;
+  }
+  .count-badge .lbl{
+    font-size:0.68rem;
+    font-weight:600;
+    color:var(--yellow-ink);
+    text-transform:none;
+  }
+  nav.tabs{
+    display:flex;
+    gap:8px;
+    margin-bottom:16px;
+    flex-wrap:wrap;
+  }
+  .tab-btn{
+    flex:1;
+    min-width:120px;
+    background:var(--blue-pale);
+    color:var(--navy);
+    border:none;
+    border-radius:8px;
+    padding:12px 14px;
+    font-weight:700;
+    font-size:0.95rem;
+    cursor:pointer;
+    transition:filter 0.15s;
+  }
+  .tab-btn:hover{filter:brightness(0.97);}
+  .tab-btn.active{
+    background:var(--yellow);
+    color:var(--yellow-ink);
+  }
+  .panel{
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:22px;
+    margin-bottom:16px;
+  }
+  .panel-title{
+    font-size:1.15rem;
+    font-weight:800;
+    color:var(--navy);
+    margin:0 0 4px;
+  }
+  .panel-sub{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:16px;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .panel-meta{
+    font-size:0.85rem;
+    color:var(--ink-dim);
+  }
+  label.field-label{
+    display:block;
+    font-weight:700;
+    font-size:0.92rem;
+    color:var(--navy);
+    margin-bottom:8px;
+  }
+  .search-row{
+    display:flex;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .search-row input{
+    flex:1;
+    min-width:0;
+  }
+  input[type="text"], input[type="email"]{
+    background:var(--white);
+    border:1px solid var(--border);
+    color:var(--ink);
+    padding:11px 14px;
+    border-radius:8px;
+    font-size:0.95rem;
+    font-family:var(--sans);
+  }
+  input:focus{
+    outline:2px solid var(--blue);
+    outline-offset:-1px;
+  }
+  button{
+    cursor:pointer;
+    border:none;
+    border-radius:8px;
+    font-family:var(--sans);
+    font-weight:700;
+    padding:11px 18px;
+    font-size:0.9rem;
+    transition:filter 0.15s;
+    white-space:nowrap;
+  }
+  button:hover{filter:brightness(1.05);}
+  button:focus-visible{outline:2px solid var(--blue); outline-offset:2px;}
+  .btn-primary{
+    background:var(--yellow);
+    color:var(--yellow-ink);
+    border:2px solid var(--navy);
+  }
+  .btn-ghost{
+    background:var(--blue-pale);
+    color:var(--blue);
+  }
+  .btn-danger-ghost{
+    background:transparent;
+    border:1px solid var(--border);
+    color:var(--ink-dim);
+  }
+  .toolbar-actions{
+    display:flex;
+    justify-content:flex-end;
+    margin-bottom:14px;
+  }
+  .list{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .card{
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:14px 16px;
+    display:grid;
+    grid-template-columns:64px 1fr auto;
+    align-items:center;
+    gap:16px;
+  }
+  .badge{
+    font-family:var(--mono);
+    font-size:1.05rem;
+    font-weight:800;
+    color:var(--yellow-ink);
+    background:var(--yellow);
+    border-radius:6px;
+    text-align:center;
+    padding:8px 4px;
+  }
+  .info{min-width:0;}
+  .name{
+    font-size:1.02rem;
+    font-weight:700;
+    margin:0 0 4px;
+    color:var(--navy);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .contact{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    color:var(--ink-dim);
+    font-size:0.86rem;
+  }
+  .contact a{color:var(--blue); text-decoration:none;}
+  .contact a:hover{text-decoration:underline;}
+  .actions{
+    display:flex;
+    gap:8px;
+  }
+  .icon-btn{
+    background:var(--blue-pale);
+    border:none;
+    color:var(--blue);
+    padding:7px 12px;
+    font-size:0.83rem;
+    border-radius:6px;
+  }
+  .icon-btn.del{background:#fdeceb; color:#c0392b;}
+  .empty{
+    text-align:center;
+    padding:36px 20px;
+    color:var(--ink-dim);
+    font-size:0.9rem;
+    border:1px dashed var(--border);
+    border-radius:8px;
+  }
+  .codes-table{
+    border:1px solid var(--border);
+    border-radius:8px;
+    overflow:hidden;
+  }
+  .codes-head{
+    display:grid;
+    grid-template-columns:110px 1fr;
+    background:var(--blue);
+    color:var(--white);
+    font-size:0.78rem;
+    font-weight:700;
+    letter-spacing:0.4px;
+    text-transform:uppercase;
+    padding:10px 16px;
+  }
+  .code-row{
+    display:grid;
+    grid-template-columns:110px 1fr;
+    padding:12px 16px;
+    border-top:1px solid var(--border);
+    align-items:center;
+  }
+  .code-row:first-of-type{border-top:none;}
+  .code-row .code-badge{
+    font-family:var(--mono);
+    font-weight:800;
+    color:var(--blue);
+  }
+  .code-row .code-desc{
+    font-size:0.92rem;
+    color:var(--ink);
+  }
+  .footer-note{
+    text-align:right;
+    font-size:0.78rem;
+    color:var(--ink-dim);
+    padding:10px 16px 0;
+  }
+  .overlay{
+    position:fixed; inset:0;
+    background:rgba(20,33,61,0.5);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:10;
+  }
+  .overlay.open{display:flex;}
+  .modal{
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:24px;
+    width:100%;
+    max-width:420px;
+  }
+  .modal h2{
+    color:var(--navy);
+    margin:0 0 16px;
+    font-size:1.15rem;
+    font-weight:800;
+  }
+  .field{margin-bottom:14px;}
+  .field label{
+    display:block;
+    font-size:0.82rem;
+    color:var(--ink-dim);
+    font-weight:600;
+    margin-bottom:5px;
+  }
+  .field input{width:100%;}
+  .modal-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+    margin-top:20px;
+  }
+  .err{
+    color:#c0392b;
+    font-size:0.8rem;
+    margin-top:4px;
+    display:none;
+  }
+  .toast{
+    position:fixed;
+    bottom:20px; left:50%;
+    transform:translateX(-50%);
+    background:var(--navy);
+    color:var(--white);
+    padding:10px 20px;
+    border-radius:8px;
+    font-size:0.85rem;
+    font-weight:600;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 0.2s;
+    z-index:20;
+  }
+  .toast.show{opacity:1;}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+  .login-screen{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+  }
+  .login-card{
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:32px;
+    width:100%;
+    max-width:380px;
+    box-shadow:0 4px 24px rgba(20,33,61,0.08);
+  }
+  .login-card .logo-img{
+    height:60px;
+    display:block;
+    margin:0 auto 18px;
+  }
+  .login-card h2{
+    text-align:center;
+    color:var(--navy);
+    font-size:1.2rem;
+    font-weight:800;
+    margin:0 0 4px;
+  }
+  .login-card .login-sub{
+    text-align:center;
+    color:var(--ink-dim);
+    font-size:0.85rem;
+    margin:0 0 22px;
+  }
+  .login-card .field{margin-bottom:16px;}
+  .login-card .field label{
+    display:block;
+    font-size:0.85rem;
+    font-weight:700;
+    color:var(--navy);
+    margin-bottom:6px;
+  }
+  .login-card .field input{width:100%;}
+  .login-card .btn-primary{width:100%; margin-top:6px;}
+  .login-err{
+    color:#c0392b;
+    font-size:0.85rem;
+    text-align:center;
+    margin-top:12px;
+    display:none;
+  }
+  .app-hidden{display:none;}
+  .logout-btn{
+    background:transparent;
+    border:1px solid var(--border);
+    color:var(--ink-dim);
+    padding:8px 14px;
+    font-size:0.82rem;
+    font-weight:600;
+    border-radius:8px;
+  }
+  @media (max-width:560px){
+    .card{grid-template-columns:50px 1fr; grid-template-rows:auto auto;}
+    .actions{grid-column:1/-1; justify-content:flex-end;}
+    .codes-head, .code-row{grid-template-columns:80px 1fr;}
+    header{flex-direction:column; align-items:flex-start;}
+  }
+
+[hidden]{display:none !important;}
+.phone-group{display:flex;align-items:stretch;}
+.phone-group .prefix{background:var(--blue-pale);border:1px solid var(--border);border-right:none;border-radius:8px 0 0 8px;padding:0 12px;color:var(--navy);font-weight:700;display:flex;align-items:center;}
+.phone-group input{border-radius:0 8px 8px 0;flex:1;min-width:0;width:auto !important;}
+.code-input{letter-spacing:8px;text-align:center;font-size:1.3rem !important;}
+.link-btn{background:none;border:none;color:var(--blue);padding:8px 0 0;font-weight:600;text-decoration:underline;cursor:pointer;font-size:0.85rem;display:block;margin:6px auto 0;}
+.link-btn:disabled{color:var(--ink-dim);text-decoration:none;cursor:default;}
+.login-card .login-err{display:none;}
+.login-card .login-err.show{display:block;}
+.boot-text{text-align:center;color:var(--ink-dim);padding:20px 0;}
+.admin-box{border:1px dashed var(--border);border-radius:8px;padding:16px;margin-top:16px;}
+.admin-box h3{margin:0 0 6px;color:var(--navy);font-size:1rem;}
+.admin-box p{margin:0 0 12px;color:var(--ink-dim);font-size:0.85rem;line-height:1.4;}
+.recaptcha-box{height:0;overflow:hidden;}
+</style>
+</head>
+<body>
+
+<!-- ============ INNSKRÁNING ============ -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <img src="logo.png" alt="Hreyfill" class="logo-img">
+
+    <div id="stepBoot">
+      <p class="boot-text">Hleð…</p>
+    </div>
+
+    <div id="stepPhone" hidden>
+      <h2>Innskráning</h2>
+      <p class="login-sub">Sláðu inn símanúmerið þitt. Við sendum þér 6 stafa kóða með SMS.</p>
+      <div class="field">
+        <label for="loginPhone">Símanúmer</label>
+        <div class="phone-group">
+          <span class="prefix">+354</span>
+          <input id="loginPhone" type="text" inputmode="tel" autocomplete="tel-national" placeholder="7 stafa símanúmer">
+        </div>
+      </div>
+      <button class="btn-primary" id="sendCodeBtn">Senda kóða</button>
+    </div>
+
+    <div id="stepCode" hidden>
+      <h2>Staðfesting</h2>
+      <p class="login-sub" id="codeSub">Kóði var sendur í símann þinn.</p>
+      <div class="field">
+        <label for="loginCode">Staðfestingarkóði</label>
+        <input id="loginCode" class="code-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">
+      </div>
+      <button class="btn-primary" id="verifyBtn">Staðfesta</button>
+      <button class="link-btn" id="resendBtn" disabled>Senda nýjan kóða</button>
+      <button class="link-btn" id="changePhoneBtn">Breyta símanúmeri</button>
+    </div>
+
+    <div id="stepRetry" hidden>
+      <h2 id="retryTitle">Villa</h2>
+      <p class="login-sub" id="retryMsg"></p>
+      <button class="btn-primary" id="retryBtn">Reyna aftur</button>
+      <button class="link-btn" id="retryLogoutBtn">Útskrá</button>
+    </div>
+
+    <div class="login-err" id="loginErr"></div>
+    <div class="recaptcha-box" id="recaptchaBox"></div>
+  </div>
+</div>
+
+<!-- ============ APPIÐ ============ -->
+<div id="appRoot" class="app-hidden">
+<div class="topbar"></div>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img src="logo.png" alt="Hreyfill" class="logo-img">
+      <h1>Símaskrá</h1>
+      <span class="version-badge">Útgáfa 2.0</span>
+    </div>
+    <div class="header-right">
+      <div class="count-badge">
+        <span class="num" id="driverCount">0</span>
+        <span class="lbl">bílstjórar</span>
+      </div>
+      <button class="logout-btn" id="logoutBtn">Útskrá</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="drivers">Símaskrá</button>
+    <button class="tab-btn" data-tab="codes">Skammstafanir</button>
+    <button class="tab-btn" data-tab="admin" id="adminTabBtn" hidden>Umsjón</button>
+  </nav>
+
+  <div class="tab-panel active" id="tab-drivers">
+    <div class="panel">
+      <label class="field-label" for="search">Leita að bílstjóra</label>
+      <div class="search-row">
+        <input id="search" type="text" placeholder="Nafn, númer, sími eða netfang…" autocomplete="off">
+        <button class="btn-primary" id="searchBtn">Leita</button>
+      </div>
+      <div class="list" id="list"></div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab-codes">
+    <div class="panel">
+      <div class="panel-sub">
+        <p class="panel-title">Skammstafanir</p>
+        <span class="panel-meta" id="codesMeta"></span>
+      </div>
+      <label class="field-label" for="codesSearch">Kóði</label>
+      <div class="search-row">
+        <input id="codesSearch" type="text" placeholder="Sláðu inn nákvæman kóða, til dæmis 2B" autocomplete="off">
+        <button class="btn-primary" id="codesSearchBtn">Leita</button>
+        <button class="btn-ghost" id="codesShowAllBtn">Sýna allar</button>
+      </div>
+      <div class="codes-table">
+        <div class="codes-head"><span>Kóði</span><span>Lýsing</span></div>
+        <div id="codesList"></div>
+      </div>
+      <div class="footer-note" id="codesFooter"></div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab-admin">
+    <div class="panel">
+      <p class="panel-title">Umsjón</p>
+      <div class="admin-box">
+        <h3>Nýr bílstjóri</h3>
+        <p>Bílstjóri fær aðgang um leið og hann er skráður hér. Hann skráir sig inn með símanúmerinu sem er skráð.</p>
+        <button class="btn-primary" id="addBtn">+ Bæta við bílstjóra</button>
+      </div>
+      <div class="admin-box">
+        <h3>Flytja inn úr skrá</h3>
+        <p>Veldu <b>drivers-import.json</b>. Þetta kemur í stað núverandi skrár: bílstjórar sem eru ekki í skránni missa aðgang.</p>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+        <button class="btn-ghost" id="importBtn">Velja skrá og flytja inn</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2 id="modalTitle">Bæta við bílstjóra</h2>
+    <input type="hidden" id="editPhone">
+    <div class="field">
+      <label for="fNumber">Stöðvarnúmer</label>
+      <input id="fNumber" type="text" placeholder="t.d. 12">
+      <div class="err" id="errNumber">Stöðvarnúmer er nauðsynlegt.</div>
+    </div>
+    <div class="field">
+      <label for="fName">Nafn</label>
+      <input id="fName" type="text" placeholder="t.d. Jón Jónsson">
+      <div class="err" id="errName">Nafn er nauðsynlegt.</div>
+    </div>
+    <div class="field">
+      <label for="fPhone">Símanúmer (7 stafir)</label>
+      <input id="fPhone" type="text" inputmode="tel" placeholder="7 stafa símanúmer">
+      <div class="err" id="errPhone">Sláðu inn gilt 7 stafa símanúmer.</div>
+    </div>
+    <div class="field">
+      <label for="fEmail">Netfang</label>
+      <input id="fEmail" type="email" placeholder="t.d. jon@example.com">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="cancelBtn">Hætta við</button>
+      <button class="btn-primary" id="saveBtn">Vista</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+(function(){
+'use strict';
+
+/* ---------- Stillingar ---------- */
+var CFG = window.FIREBASE_CONFIG || {};
+var SESSION_DAYS = 90;        // eftir hversu marga daga þarf nýjan SMS-kóða
+var MAX_SUGGESTIONS = 8;
+var RESEND_SECONDS = 30;
+
+/* ---------- Hjálparföll ---------- */
+function $(id){ return document.getElementById(id); }
+function escapeHtml(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function normalizePhone(v){
+  var d = String(v || '').replace(/\D/g, '');
+  if(d.indexOf('00354') === 0) d = d.slice(5);
+  else if(d.indexOf('354') === 0 && d.length === 10) d = d.slice(3);
+  return /^\d{7}$/.test(d) ? d : null;
+}
+function e164(d){ return '+354' + d; }
+function pad(n){ return String(n).padStart(2, '0'); }
+function fmtDate(d){
+  return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear() + ', ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+}
+var toastTimer = null;
+function showToast(msg){
+  var t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+}
+
+/* ---------- Staða ---------- */
+var auth = null, db = null, recaptcha = null, confirmation = null;
+var drivers = [], codes = [], updatedAt = null;
+var isAdmin = false, myPhone = null;
+var resendTimer = null;
+var pendingLoginMsg = '';   // skilaboð sem birtast eftir að appið skráir notanda út sjálft
+
+/* ---------- Innskráningarskjár ---------- */
+var STEPS = ['stepBoot', 'stepPhone', 'stepCode', 'stepRetry'];
+function showStep(name){
+  STEPS.forEach(function(s){ $(s).hidden = (s !== name); });
+}
+function loginMsg(text){
+  var el = $('loginErr');
+  if(text){ el.textContent = text; el.classList.add('show'); }
+  else { el.textContent = ''; el.classList.remove('show'); }
+}
+function showLogin(msg){
+  $('appRoot').classList.add('app-hidden');
+  $('loginScreen').style.display = 'flex';
+  $('loginCode').value = '';
+  confirmation = null;
+  showStep('stepPhone');
+  loginMsg(msg || '');
+}
+function showRetry(title, msg, canRetry){
+  $('appRoot').classList.add('app-hidden');
+  $('loginScreen').style.display = 'flex';
+  $('retryTitle').textContent = title;
+  $('retryMsg').textContent = msg;
+  $('retryBtn').hidden = !canRetry;
+  showStep('stepRetry');
+  loginMsg('');
+}
+function showApp(){
+  $('loginScreen').style.display = 'none';
+  $('appRoot').classList.remove('app-hidden');
+  $('adminTabBtn').hidden = !isAdmin;
+  render();
+  renderCodes();
+}
+
+function authErrorText(e){
+  var c = e && e.code;
+  var map = {
+    'auth/invalid-verification-code': 'Rangur kóði. Reyndu aftur.',
+    'auth/code-expired': 'Kóðinn er útrunninn. Biddu um nýjan kóða.',
+    'auth/too-many-requests': 'Of margar tilraunir. Reyndu aftur eftir smá stund.',
+    'auth/quota-exceeded': 'SMS-kvóti er búinn. Hafðu samband við stöðina.',
+    'auth/network-request-failed': 'Engin nettenging. Reyndu aftur.',
+    'auth/invalid-phone-number': 'Ógilt símanúmer.',
+    'auth/captcha-check-failed': 'Öryggisprófun mistókst. Hlaðið síðuna aftur.',
+    'auth/operation-not-allowed': 'Ekki er hægt að senda SMS í þetta númer.',
+    'auth/missing-verification-code': 'Sláðu inn kóðann.'
+  };
+  return map[c] || ('Villa kom upp' + (c ? ' (' + c + ')' : '') + '.');
+}
+
+function makeRecaptcha(){
+  try{ if(recaptcha) recaptcha.clear(); }catch(e){}
+  $('recaptchaBox').innerHTML = '';
+  recaptcha = new firebase.auth.RecaptchaVerifier($('recaptchaBox'), { size: 'invisible' });
+}
+
+function startResendCountdown(){
+  var left = RESEND_SECONDS, btn = $('resendBtn');
+  clearInterval(resendTimer);
+  btn.disabled = true;
+  btn.textContent = 'Senda nýjan kóða (' + left + ')';
+  resendTimer = setInterval(function(){
+    left--;
+    if(left <= 0){
+      clearInterval(resendTimer);
+      btn.disabled = false;
+      btn.textContent = 'Senda nýjan kóða';
+    } else {
+      btn.textContent = 'Senda nýjan kóða (' + left + ')';
+    }
+  }, 1000);
+}
+
+async function sendCode(){
+  loginMsg('');
+  var n = normalizePhone($('loginPhone').value);
+  if(!n){ loginMsg('Sláðu inn gilt 7 stafa símanúmer.'); return; }
+  var btn = $('sendCodeBtn');
+  btn.disabled = true;
+  try{
+    // Athugum fyrst hvort númerið sé skráð. Þannig sendum við aldrei SMS í ótengd númer.
+    var snap = await db.collection('allowed').doc(e164(n)).get();
+    if(!snap.exists){
+      loginMsg('Þetta símanúmer er ekki skráð hjá Hreyfli. Hafðu samband við stöðina.');
+      return;
+    }
+    makeRecaptcha();
+    confirmation = await auth.signInWithPhoneNumber(e164(n), recaptcha);
+    $('codeSub').textContent = 'Kóði var sendur í ' + e164(n) + '.';
+    $('loginCode').value = '';
+    showStep('stepCode');
+    startResendCountdown();
+    $('loginCode').focus();
+  }catch(e){
+    loginMsg(authErrorText(e));
+  }finally{
+    btn.disabled = false;
+  }
+}
+
+async function verifyCode(){
+  loginMsg('');
+  var code = $('loginCode').value.replace(/\D/g, '');
+  if(code.length !== 6){ loginMsg('Sláðu inn 6 stafa kóða.'); return; }
+  if(!confirmation){ showLogin('Biddu um nýjan kóða.'); return; }
+  var btn = $('verifyBtn');
+  btn.disabled = true;
+  try{
+    await confirmation.confirm(code);
+    // onAuthStateChanged tekur við.
+  }catch(e){
+    loginMsg(authErrorText(e));
+  }finally{
+    btn.disabled = false;
+  }
+}
+
+/* ---------- Gögn ---------- */
+function bookRef(){ return db.collection('phonebook').doc('main'); }
+
+async function loadBook(){
+  var snap = await bookRef().get();
+  var data = snap.exists ? snap.data() : {};
+  drivers = Array.isArray(data.drivers) ? data.drivers : [];
+  codes = Array.isArray(data.codes) ? data.codes : [];
+  updatedAt = (data.updated && typeof data.updated.toDate === 'function') ? data.updated.toDate() : null;
+}
+
+async function startSession(user){
+  var last = Date.parse((user.metadata && user.metadata.lastSignInTime) || '');
+  if(last && Date.now() - last > SESSION_DAYS * 86400000){
+    pendingLoginMsg = 'Innskráningin er útrunnin. Skráðu þig inn aftur.';
+    await auth.signOut();
+    return;
+  }
+  myPhone = user.phoneNumber;
+  try{
+    await loadBook();
+  }catch(e){
+    if(e && e.code === 'permission-denied'){
+      pendingLoginMsg = 'Þetta símanúmer hefur ekki aðgang.';
+      await auth.signOut();
+    } else {
+      showRetry('Gat ekki sótt gögn', 'Athugaðu nettenginguna og reyndu aftur.', true);
+    }
+    return;
+  }
+  try{
+    var a = await db.collection('admins').doc(myPhone).get();
+    isAdmin = a.exists;
+  }catch(e){ isAdmin = false; }
+  showApp();
+}
+
+function clearSessionState(){
+  drivers = []; codes = []; updatedAt = null; isAdmin = false; myPhone = null;
+  $('search').value = ''; $('codesSearch').value = '';
+  $('list').innerHTML = ''; $('codesList').innerHTML = '';
+  $('loginPhone').value = ''; $('loginCode').value = ''; $('codeSub').textContent = '';
+}
+
+/* ---------- Leit að bílstjórum ---------- */
+function render(){
+  var listEl = $('list');
+  $('driverCount').textContent = drivers.length;
+  var q = $('search').value.trim().toLowerCase();
+
+  if(!q){
+    listEl.innerHTML = '<div class="empty">' + (drivers.length === 0
+      ? 'Engir bílstjórar skráðir enn.'
+      : 'Byrjaðu að skrifa til að leita að bílstjóra.') + '</div>';
+    return;
+  }
+  var numeric = /^\d+$/.test(q);
+  var filtered = drivers.filter(function(d){
+    if(numeric) return String(d.number || '').toLowerCase() === q;
+    return String(d.number || '').toLowerCase().indexOf(q) > -1
+      || String(d.name || '').toLowerCase().indexOf(q) > -1
+      || String(d.phone || '').toLowerCase().indexOf(q) > -1
+      || String(d.email || '').toLowerCase().indexOf(q) > -1;
+  }).sort(function(a, b){
+    var na = parseFloat(a.number), nb = parseFloat(b.number);
+    if(!isNaN(na) && !isNaN(nb)) return na - nb;
+    return String(a.number || '').localeCompare(String(b.number || ''));
+  });
+
+  if(filtered.length === 0){
+    listEl.innerHTML = '<div class="empty">Engar niðurstöður fyrir þessa leit.</div>';
+    return;
+  }
+  var truncated = filtered.length > MAX_SUGGESTIONS;
+  var html = filtered.slice(0, MAX_SUGGESTIONS).map(function(d){
+    var tel = String(d.phone || '').replace(/\D/g, '');
+    return '<div class="card">'
+      + '<div class="badge">#' + escapeHtml(d.number) + '</div>'
+      + '<div class="info"><p class="name">' + escapeHtml(d.name) + '</p><div class="contact">'
+      + (tel ? '<a href="tel:+354' + tel + '">' + escapeHtml(d.phone) + '</a>' : '<span>—</span>')
+      + (d.email ? '<a href="mailto:' + escapeHtml(d.email) + '">' + escapeHtml(d.email) + '</a>' : '')
+      + '</div></div>'
+      + (isAdmin
+        ? '<div class="actions"><button class="icon-btn edit-btn" data-phone="' + tel + '">Breyta</button>'
+          + '<button class="icon-btn del del-btn" data-phone="' + tel + '">Eyða</button></div>'
+        : '')
+      + '</div>';
+  }).join('');
+  if(truncated){
+    html += '<div class="empty" style="padding:16px;">+ ' + (filtered.length - MAX_SUGGESTIONS)
+      + ' niðurstöður í viðbót — skrifaðu meira til að þrengja leitina.</div>';
+  }
+  listEl.innerHTML = html;
+}
+
+/* ---------- Skammstafanir ---------- */
+function renderCodes(){
+  var q = $('codesSearch').value.trim().toLowerCase();
+  $('codesMeta').textContent = codes.length + ' skammstafanir í skránni';
+  var filtered = q ? codes.filter(function(c){
+    return String(c.code || '').toLowerCase().indexOf(q) > -1 || String(c.desc || '').toLowerCase().indexOf(q) > -1;
+  }) : codes.slice();
+  $('codesList').innerHTML = filtered.length === 0
+    ? '<div class="empty">Engar niðurstöður fyrir þessa leit.</div>'
+    : filtered.map(function(c){
+        return '<div class="code-row"><span class="code-badge">' + escapeHtml(c.code)
+          + '</span><span class="code-desc">' + escapeHtml(c.desc) + '</span></div>';
+      }).join('');
+  $('codesFooter').textContent = updatedAt ? 'Síðast uppfært: ' + fmtDate(updatedAt) : '';
+}
+
+/* ---------- Umsjón (aðeins stjórnendur; reglurnar á þjóninum tryggja það líka) ---------- */
+function openModal(d){
+  ['errNumber', 'errName', 'errPhone'].forEach(function(id){ $(id).style.display = 'none'; });
+  $('modalTitle').textContent = d ? 'Breyta bílstjóra' : 'Bæta við bílstjóra';
+  $('editPhone').value = d ? String(d.phone) : '';
+  $('fNumber').value = d ? d.number : '';
+  $('fName').value = d ? d.name : '';
+  $('fPhone').value = d ? d.phone : '';
+  $('fEmail').value = d ? (d.email || '') : '';
+  $('overlay').classList.add('open');
+  $('fNumber').focus();
+}
+function closeModal(){ $('overlay').classList.remove('open'); }
+
+async function mutate(fn){
+  var ref = bookRef();
+  await db.runTransaction(async function(tx){
+    var snap = await tx.get(ref);
+    var cur = (snap.exists && Array.isArray(snap.data().drivers)) ? snap.data().drivers.slice() : [];
+    var r = fn(cur);
+    tx.set(ref, { drivers: r.drivers, updated: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+    (r.add || []).forEach(function(p){ tx.set(db.collection('allowed').doc(e164(p)), {}); });
+    (r.remove || []).forEach(function(p){ tx.delete(db.collection('allowed').doc(e164(p))); });
+  });
+}
+
+async function handleSave(){
+  var number = $('fNumber').value.trim();
+  var name = $('fName').value.trim();
+  var phone = normalizePhone($('fPhone').value);
+  var email = $('fEmail').value.trim();
+  var oldPhone = $('editPhone').value;
+
+  var ok = true;
+  $('errNumber').style.display = number ? 'none' : 'block'; if(!number) ok = false;
+  $('errName').style.display = name ? 'none' : 'block'; if(!name) ok = false;
+  $('errPhone').style.display = phone ? 'none' : 'block'; if(!phone) ok = false;
+  if(!ok) return;
+
+  if(oldPhone && myPhone === e164(oldPhone) && phone !== oldPhone){
+    showToast('Þú getur ekki breytt þínu eigin símanúmeri hér.');
+    return;
+  }
+  var entry = { number: number, name: name, phone: phone, email: email };
+  $('saveBtn').disabled = true;
+  try{
+    await mutate(function(cur){
+      var others = cur.filter(function(x){ return String(x.phone) !== oldPhone; });
+      if(others.some(function(x){ return String(x.phone) === phone; })) throw new Error('dup-phone');
+      if(others.some(function(x){ return String(x.number) === number; })) throw new Error('dup-number');
+      others.push(entry);
+      var add = [], remove = [];
+      if(!oldPhone) add.push(phone);
+      else if(oldPhone !== phone){ add.push(phone); remove.push(oldPhone); }
+      return { drivers: others, add: add, remove: remove };
+    });
+    await loadBook();
+    render(); renderCodes();
+    closeModal();
+    showToast(oldPhone ? 'Bílstjóra breytt' : 'Bílstjóra bætt við');
+  }catch(e){
+    if(e.message === 'dup-phone') showToast('Þetta símanúmer er þegar skráð.');
+    else if(e.message === 'dup-number') showToast('Þetta stöðvarnúmer er þegar í notkun.');
+    else showToast('Vistun mistókst — reyndu aftur.');
+  }finally{
+    $('saveBtn').disabled = false;
+  }
+}
+
+async function handleDelete(phone){
+  var d = drivers.filter(function(x){ return String(x.phone) === phone; })[0];
+  if(!d) return;
+  if(myPhone === e164(phone)){ showToast('Þú getur ekki eytt sjálfum þér.'); return; }
+  if(!confirm('Fjarlægja ' + d.name + ' (#' + d.number + ')? Bílstjórinn missir aðgang strax.')) return;
+  try{
+    await mutate(function(cur){
+      return { drivers: cur.filter(function(x){ return String(x.phone) !== phone; }), remove: [phone] };
+    });
+    await loadBook();
+    render();
+    showToast('Bílstjóri fjarlægður');
+  }catch(e){ showToast('Aðgerð mistókst — reyndu aftur.'); }
+}
+
+async function doImport(file){
+  var json;
+  try{ json = JSON.parse(await file.text()); }
+  catch(e){ showToast('Skráin er ekki gild JSON-skrá.'); return; }
+  if(!json || !Array.isArray(json.drivers)){ showToast('Vantar "drivers" í skrána.'); return; }
+
+  var clean = [], seenP = {}, seenN = {};
+  for(var i = 0; i < json.drivers.length; i++){
+    var x = json.drivers[i];
+    var p = normalizePhone(x.phone), n = String(x.number || '').trim(), nm = String(x.name || '').trim();
+    if(!p || !n || !nm){ showToast('Röng lína í skránni: ' + (n || '?') + ' ' + (nm || '?')); return; }
+    if(seenP[p] || seenN[n]){ showToast('Tvítekning í skránni: ' + n + ' ' + nm); return; }
+    seenP[p] = seenN[n] = true;
+    clean.push({ number: n, name: nm, phone: p, email: String(x.email || '').trim() });
+  }
+  var newCodes = (Array.isArray(json.codes) ? json.codes : []).map(function(c){
+    return { code: String(c.code || '').trim(), desc: String(c.desc || '').trim() };
+  }).filter(function(c){ return c.code; });
+
+  try{
+    var existingSnap = await db.collection('allowed').get();
+    var existing = {};
+    existingSnap.docs.forEach(function(d){ existing[d.id] = true; });
+    var wanted = {};
+    clean.forEach(function(d){ wanted[e164(d.phone)] = true; });
+    wanted[myPhone] = true; // stjórnandinn missir aldrei eigin aðgang
+    var toAdd = Object.keys(wanted).filter(function(p){ return !existing[p]; });
+    var toRemove = Object.keys(existing).filter(function(p){ return !wanted[p]; });
+
+    var msg = 'Flytja inn ' + clean.length + ' bílstjóra og ' + newCodes.length + ' skammstafanir?\n\n'
+      + 'Nýir með aðgang: ' + toAdd.length + '\n'
+      + 'Missa aðgang: ' + toRemove.length + '\n\n'
+      + 'Þetta kemur í stað núverandi skrár.';
+    if(!confirm(msg)) return;
+
+    var ops = toAdd.map(function(p){ return ['set', p]; }).concat(toRemove.map(function(p){ return ['del', p]; }));
+    for(var i2 = 0; i2 < ops.length; i2 += 400){
+      var b = db.batch();
+      ops.slice(i2, i2 + 400).forEach(function(op){
+        var r = db.collection('allowed').doc(op[1]);
+        if(op[0] === 'set') b.set(r, {}); else b.delete(r);
+      });
+      await b.commit();
+    }
+    await bookRef().set({ drivers: clean, codes: newCodes, updated: firebase.firestore.FieldValue.serverTimestamp() });
+    await loadBook();
+    render(); renderCodes();
+    showToast('Innflutningi lokið: ' + clean.length + ' bílstjórar.');
+  }catch(e){
+    showToast('Innflutningur mistókst: ' + (e && e.code ? e.code : 'villa'));
+  }
+}
+
+/* ---------- Atburðir ---------- */
+function bindEvents(){
+  $('sendCodeBtn').addEventListener('click', sendCode);
+  $('loginPhone').addEventListener('keydown', function(e){ if(e.key === 'Enter') sendCode(); });
+  $('verifyBtn').addEventListener('click', verifyCode);
+  $('loginCode').addEventListener('keydown', function(e){ if(e.key === 'Enter') verifyCode(); });
+  $('resendBtn').addEventListener('click', function(){
+    var n = normalizePhone($('loginPhone').value);
+    if(!n){ showLogin(); return; }
+    showStep('stepPhone'); sendCode();
+  });
+  $('changePhoneBtn').addEventListener('click', function(){ clearInterval(resendTimer); showLogin(); });
+  $('retryBtn').addEventListener('click', function(){
+    showStep('stepBoot');
+    if(auth.currentUser) startSession(auth.currentUser); else showLogin();
+  });
+  $('retryLogoutBtn').addEventListener('click', function(){ auth.signOut(); });
+  $('logoutBtn').addEventListener('click', function(){ auth.signOut(); });
+
+  $('search').addEventListener('input', render);
+  $('searchBtn').addEventListener('click', render);
+  $('codesSearch').addEventListener('input', renderCodes);
+  $('codesSearchBtn').addEventListener('click', renderCodes);
+  $('codesShowAllBtn').addEventListener('click', function(){ $('codesSearch').value = ''; renderCodes(); });
+
+  document.querySelectorAll('.tab-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+      document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
+      btn.classList.add('active');
+      $('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  $('list').addEventListener('click', function(e){
+    if(!isAdmin) return;
+    var ed = e.target.closest('.edit-btn'), del = e.target.closest('.del-btn');
+    if(ed){
+      var d = drivers.filter(function(x){ return String(x.phone) === ed.dataset.phone; })[0];
+      if(d) openModal(d);
+    }
+    if(del) handleDelete(del.dataset.phone);
+  });
+  $('addBtn').addEventListener('click', function(){ if(isAdmin) openModal(null); });
+  $('cancelBtn').addEventListener('click', closeModal);
+  $('saveBtn').addEventListener('click', handleSave);
+  $('overlay').addEventListener('click', function(e){ if(e.target === $('overlay')) closeModal(); });
+  $('importBtn').addEventListener('click', function(){ if(isAdmin) $('importFile').click(); });
+  $('importFile').addEventListener('change', function(){
+    var f = this.files && this.files[0];
+    this.value = '';
+    if(f && isAdmin) doImport(f);
+  });
+  document.addEventListener('keydown', function(e){
+    if(!$('overlay').classList.contains('open')) return;
+    if(e.key === 'Escape') closeModal();
+    if(e.key === 'Enter' && document.activeElement.tagName === 'INPUT') handleSave();
+  });
+}
+
+/* ---------- Ræsing ---------- */
+function configured(){
+  return CFG.apiKey && CFG.projectId && !/PASTE|YOUR|XXXX/i.test(String(CFG.apiKey));
+}
+
+function boot(){
+  bindEvents();
+  if(typeof firebase === 'undefined'){
+    showRetry('Gat ekki hlaðið kerfinu', 'Næ ekki sambandi við Google (gstatic.com). Athugaðu nettenginguna eða hvort netið loki á það.', false);
+    return;
+  }
+  if(!configured()){
+    showRetry('Ekki uppsett', 'Firebase er ekki uppsett. Fylltu út firebase-config.js (sjá README.md).', false);
+    return;
+  }
+  firebase.initializeApp(CFG);
+  auth = firebase.auth();
+  auth.languageCode = 'is';
+  db = firebase.firestore();
+  auth.onAuthStateChanged(function(user){
+    if(!user){ clearSessionState(); var m = pendingLoginMsg; pendingLoginMsg = ''; showLogin(m); return; }
+    showStep('stepBoot');
+    startSession(user);
+  });
+}
+
+boot();
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('service-worker.js').catch(function(){});
+  });
+}
+})();
+</script>
+</body>
+</html>

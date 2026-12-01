@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null && request.auth.token.phone_number != null;
+    }
+    function phone() {
+      return request.auth.token.phone_number;
+    }
+    // Bílstjóri = símanúmerið hans er í "allowed"
+    function isDriver() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/allowed/$(phone()));
+    }
+    // Stjórnandi = símanúmerið hans er í "admins" (aðeins hægt að breyta í Firebase console)
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(phone()));
+    }
+
+    // Tómt skjal per símanúmer. Hver sem er má athuga EITT númer (svo við sendum
+    // aldrei SMS í ótengd númer), en enginn getur sótt allan listann nema stjórnandi.
+    match /allowed/{p} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // Stjórnendur: hver má sjá sitt eigið skjal. Engin skrif úr appinu.
+    match /admins/{p} {
+      allow get: if signedIn() && p == phone();
+      allow list, write: if false;
+    }
+
+    // Símaskráin sjálf: bílstjórar lesa, stjórnendur skrifa.
+    match /phonebook/{doc} {
+      allow read: if isDriver();
+      allow write: if isAdmin();
+    }
+  }
+}
