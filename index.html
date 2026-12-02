@@ -532,7 +532,7 @@
     <div class="brand">
       <img src="logo.png" alt="Hreyfill" class="logo-img">
       <h1>Símaskrá</h1>
-      <span class="version-badge">Útgáfa 2.0</span>
+      <span class="version-badge">Útgáfa 2.1</span>
     </div>
     <div class="header-right">
       <div class="count-badge">
@@ -1051,6 +1051,12 @@ function bindEvents(){
   $('loginPhone').addEventListener('keydown', function(e){ if(e.key === 'Enter') sendCode(); });
   $('verifyBtn').addEventListener('click', verifyCode);
   $('loginCode').addEventListener('keydown', function(e){ if(e.key === 'Enter') verifyCode(); });
+  // Sjálfvirk staðfesting þegar 6 tölustafir eru komnir (t.d. þegar lyklaborðið fyllir kóðann út).
+  $('loginCode').addEventListener('input', function(){
+    var v = this.value.replace(/\D/g, '').slice(0, 6);
+    if(this.value !== v) this.value = v;
+    if(v.length === 6 && !$('verifyBtn').disabled) verifyCode();
+  });
   $('resendBtn').addEventListener('click', function(){
     var n = normalizePhone($('loginPhone').value);
     if(!n){ showLogin(); return; }
